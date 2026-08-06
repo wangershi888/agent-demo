@@ -23,15 +23,10 @@ const PRESET_TASKS = [
     url: 'https://github.com',
   },
   {
-    label: '搜索技术新闻',
-    task: '在 Hacker News 上找到当前首页排名第一的文章，告诉我它的标题和链接',
-    url: 'https://news.ycombinator.com',
-  },
-  {
-    label: '查询 Wikipedia',
-    task: '在 Wikipedia 搜索 "Artificial Intelligence"，找到关于 "History" 的部分，总结 AI 发展的三个重要里程碑',
-    url: 'https://en.wikipedia.org',
-  },
+    label: '翻译',
+    task: '在 百度翻译 将“你好” 翻译成 泰文',
+    url: 'https://fanyi.baidu.com'
+  }
 ];
 
 export default function ComputerUseDemo() {
@@ -182,8 +177,8 @@ export default function ComputerUseDemo() {
         </div>
       </div>
 
-      <div className="grid grid-cols-12 gap-4 h-[calc(100vh-280px)] min-h-[500px]">
-        <div className="col-span-5 panel flex flex-col">
+      <div className="flex flex-col gap-4 h-[calc(100vh-280px)] min-h-[500px]">
+        <div className="panel flex flex-col flex-1 min-h-[300px]">
           <div className="panel-header">
             <span className="w-2 h-2 rounded-full bg-accent-cyan" />
             实时浏览器画面
@@ -209,11 +204,8 @@ export default function ComputerUseDemo() {
           </div>
         </div>
 
-        <div className="col-span-4">
+        <div className="grid grid-cols-2 gap-4 max-h-[280px] min-h-[180px]">
           <ThinkingPanel steps={thinkingSteps} isStreaming={isRunning} />
-        </div>
-
-        <div className="col-span-3">
           <ActionLog logs={actionLogs} isStreaming={isRunning} />
         </div>
       </div>

@@ -14,9 +14,9 @@ export interface SceneState {
 }
 
 const BLOCK_COLORS: Record<string, string> = {
-  red: '#e74c3c',
-  blue: '#3498db',
-  green: '#2ecc71',
+  red: '#ff4444',
+  blue: '#3399ff',
+  green: '#22dd66',
 };
 
 function RobotArm({ stateRef }: { stateRef: React.MutableRefObject<SceneState> }) {
@@ -75,30 +75,30 @@ function RobotArm({ stateRef }: { stateRef: React.MutableRefObject<SceneState> }
     <group ref={groupRef} position={[0, 40, 0]}>
       <mesh position={[0, -20, 0]}>
         <cylinderGeometry args={[30, 35, 40, 32]} />
-        <meshStandardMaterial color="#4a4a5a" metalness={0.6} roughness={0.3} />
+        <meshStandardMaterial color="#b0b4c4" metalness={0.6} roughness={0.3} />
       </mesh>
       <group ref={seg1Ref}>
         <mesh position={[0, 50, 0]}>
           <cylinderGeometry args={[8, 10, 100, 16]} />
-          <meshStandardMaterial color="#6a6a7a" metalness={0.7} roughness={0.2} />
+          <meshStandardMaterial color="#c0c4d4" metalness={0.7} roughness={0.2} />
         </mesh>
         <group ref={seg2Ref} position={[0, 100, 0]}>
           <mesh position={[0, 50, 0]}>
             <cylinderGeometry args={[7, 8, 100, 16]} />
-            <meshStandardMaterial color="#7a7a8a" metalness={0.7} roughness={0.2} />
+            <meshStandardMaterial color="#d0d4e4" metalness={0.7} roughness={0.2} />
           </mesh>
           <group position={[0, 100, 0]}>
             <mesh position={[0, 5, 0]}>
               <boxGeometry args={[30, 15, 20]} />
-              <meshStandardMaterial color="#5a5a6a" metalness={0.5} roughness={0.4} />
+              <meshStandardMaterial color="#a0a4b4" metalness={0.5} roughness={0.4} />
             </mesh>
             <mesh ref={gripperLRef} position={[-15, -8, 0]}>
               <boxGeometry args={[6, 25, 15]} />
-              <meshStandardMaterial color="#3a3a4a" metalness={0.6} roughness={0.3} />
+              <meshStandardMaterial color="#e8a020" metalness={0.6} roughness={0.3} emissive="#442000" emissiveIntensity={0.3} />
             </mesh>
             <mesh ref={gripperRRef} position={[15, -8, 0]}>
               <boxGeometry args={[6, 25, 15]} />
-              <meshStandardMaterial color="#3a3a4a" metalness={0.6} roughness={0.3} />
+              <meshStandardMaterial color="#e8a020" metalness={0.6} roughness={0.3} emissive="#442000" emissiveIntensity={0.3} />
             </mesh>
           </group>
         </group>
@@ -112,12 +112,12 @@ function Table() {
     <>
       <mesh position={[0, -5, 0]} receiveShadow>
         <boxGeometry args={[400, 10, 200]} />
-        <meshStandardMaterial color="#3a2a1a" roughness={0.7} />
+        <meshStandardMaterial color="#a07852" roughness={0.7} />
       </mesh>
       {[[-180, 80], [180, 80], [-180, -80], [180, -80]].map(([x, z], i) => (
         <mesh key={i} position={[x, -50, z]}>
           <boxGeometry args={[15, 90, 15]} />
-          <meshStandardMaterial color="#2a1a0a" />
+          <meshStandardMaterial color="#705038" />
         </mesh>
       ))}
     </>
@@ -152,11 +152,12 @@ export default function RobotArmScene({
     <Canvas
       camera={{ position: [300, 250, 350], fov: 45 }}
       gl={{ preserveDrawingBuffer: true, antialias: true }}
-      onCreated={({ gl }) => gl.setClearColor('#0a0a0f')}
+      onCreated={({ gl }) => gl.setClearColor('#1a1a2e')}
     >
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[200, 300, 200]} intensity={0.8} castShadow />
-      <pointLight position={[-200, 200, 0]} intensity={0.3} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[200, 300, 200]} intensity={1.3} castShadow />
+      <directionalLight position={[-200, 200, -100]} intensity={0.5} />
+      <pointLight position={[-200, 200, 0]} intensity={0.6} />
 
       <Table />
       {Object.entries(state.blockPositions).map(([name, pos]) => (
@@ -173,7 +174,7 @@ export default function RobotArmScene({
         maxDistance={800}
         target={[0, 50, 0]}
       />
-      <gridHelper args={[600, 30, '#222', '#1a1a24']} position={[0, -100, 0]} />
+      <gridHelper args={[600, 30, '#555577', '#333355']} position={[0, -100, 0]} />
       <ScreenshotManager onCapture={onScreenshot} />
     </Canvas>
   );

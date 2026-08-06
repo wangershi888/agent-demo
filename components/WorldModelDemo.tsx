@@ -128,7 +128,7 @@ export default function WorldModelDemo() {
     const frames: string[] = [];
     let tickCount = 0;
     const captureInterval = 25;
-    const maxFrames = 4;
+    const maxFrames = 6;
 
     const captureFrame = () => {
       const canvas = canvasRef.current!;
@@ -175,9 +175,9 @@ export default function WorldModelDemo() {
     setThinkingSteps([
       {
         step: 1,
-        thinking: `已捕获 ${frames.length} 帧物理模拟截图，正在发送给 Qwen-VL-Max 进行视觉分析...`,
+        thinking: `已捕获 ${frames.length} 帧物理模拟截图，正在发送给 Qwen3.8-Max 进行视觉分析...`,
         timestamp: Date.now(),
-        model: 'qwen-vl-max',
+        model: 'qwen3.8-max',
       },
     ]);
 
@@ -200,9 +200,9 @@ export default function WorldModelDemo() {
         {
           step: 2,
           observation: data.vlmAnalysis,
-          thinking: 'VLM 视觉分析完成，正在调用 Qwen-Plus 推断物理参数...',
+          thinking: 'VLM 视觉分析完成，正在调用 Qwen3.7-Plus 推断物理参数...',
           timestamp: Date.now(),
-          model: 'qwen-vl-max',
+          model: 'qwen3.8-max',
         },
         {
           step: 3,
@@ -210,7 +210,7 @@ export default function WorldModelDemo() {
           thinking: data.reasoning,
           action: data.predictionDescription,
           timestamp: Date.now(),
-          model: 'qwen-plus',
+          model: 'qwen3.7-plus',
         },
       ]);
 
@@ -282,9 +282,9 @@ export default function WorldModelDemo() {
         </div>
       </div>
 
-      <div className="grid grid-cols-12 gap-4 h-[calc(100vh-200px)] min-h-[500px]">
-        <div className="col-span-5 space-y-4 flex flex-col">
-          <div className="panel flex-1 flex flex-col">
+      <div className="flex flex-col gap-4 h-[calc(100vh-200px)] min-h-[500px]">
+        <div className="flex flex-col gap-4 flex-1 min-h-[300px]">
+          <div className="panel flex flex-col flex-1">
             <div className="panel-header">
               <span className="w-2 h-2 rounded-full bg-accent-green" />
               物理模拟 (Matter.js)
@@ -304,16 +304,16 @@ export default function WorldModelDemo() {
             </div>
           </div>
 
-          <div className="panel">
+          <div className="panel shrink-0">
             <div className="panel-header">
               <span className="w-2 h-2 rounded-full bg-accent-cyan" />
               已观测帧序列
               <span className="text-xs text-gray-500 ml-auto">
-                {capturedFrames.length}/4 帧
+                {capturedFrames.length}/6 帧
               </span>
             </div>
             <div className="p-3 flex gap-2">
-              {[0, 1, 2, 3].map((i) => (
+              {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
                   className="flex-1 aspect-square bg-bg-secondary rounded border border-border overflow-hidden flex items-center justify-center"
@@ -333,78 +333,92 @@ export default function WorldModelDemo() {
           </div>
         </div>
 
-        <div className="col-span-7 flex flex-col gap-4">
-          {prediction && (
-            <div className="panel p-4">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="badge bg-accent-amber/10 text-accent-amber">AI 物理参数推断</span>
-                <div className="flex gap-4 text-sm">
-                  <div>
-                    <span className="text-gray-500">重力</span>
-                    <span className="ml-1 font-mono text-accent-blue">
-                      {prediction.physicsParams.gravity}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500">弹性</span>
-                    <span className="ml-1 font-mono text-accent-green">
-                      {prediction.physicsParams.restitution}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500">摩擦</span>
-                    <span className="ml-1 font-mono text-accent-red">
-                      {prediction.physicsParams.friction}
-                    </span>
-                  </div>
-                </div>
+        <div className="grid grid-cols-2 gap-4 max-h-[250px] min-h-[150px]">
+          {prediction ? (
+            <div className="panel flex flex-col overflow-hidden">
+              <div className="panel-header">
+                <span className="w-2 h-2 rounded-full bg-accent-amber" />
+                AI 物理参数推断
               </div>
-              <div className="mb-3">
-                <span className="text-xs text-accent-amber font-medium">🔮 预测描述</span>
-                <p className="text-sm text-gray-300 mt-1 leading-relaxed">
-                  {prediction.predictionDescription}
-                </p>
-              </div>
-              <div className="mb-3">
-                <span className="text-xs text-accent-cyan font-medium">📊 逐帧置信度</span>
-                <div className="flex gap-2 mt-2">
-                  {prediction.confidencePerFrame.map((conf, i) => (
-                    <div key={i} className="flex-1">
-                      <div className="text-xs text-gray-500 mb-1">t{i + 5}</div>
-                      <div className="h-2 bg-bg-secondary rounded-full overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all"
-                          style={{
-                            width: `${conf * 100}%`,
-                            background: `hsl(${conf * 120}, 70%, 50%)`,
-                          }}
-                        />
-                      </div>
-                      <div className="text-xs text-gray-400 mt-1 font-mono">
-                        {(conf * 100).toFixed(0)}%
-                      </div>
+              <div className="flex-1 overflow-y-auto p-4">
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="badge bg-accent-amber/10 text-accent-amber">参数</span>
+                  <div className="flex gap-4 text-sm">
+                    <div>
+                      <span className="text-gray-500">重力</span>
+                      <span className="ml-1 font-mono text-accent-blue">
+                        {prediction.physicsParams.gravity}
+                      </span>
                     </div>
-                  ))}
+                    <div>
+                      <span className="text-gray-500">弹性</span>
+                      <span className="ml-1 font-mono text-accent-green">
+                        {prediction.physicsParams.restitution}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-gray-500">摩擦</span>
+                      <span className="ml-1 font-mono text-accent-red">
+                        {prediction.physicsParams.friction}
+                      </span>
+                    </div>
+                  </div>
                 </div>
+                <div className="mb-3">
+                  <span className="text-xs text-accent-amber font-medium">🔮 预测描述</span>
+                  <p className="text-sm text-gray-300 mt-1 leading-relaxed">
+                    {prediction.predictionDescription}
+                  </p>
+                </div>
+                <div className="mb-3">
+                  <span className="text-xs text-accent-cyan font-medium">📊 逐帧置信度</span>
+                  <div className="flex gap-2 mt-2">
+                    {prediction.confidencePerFrame.map((conf, i) => (
+                      <div key={i} className="flex-1">
+                        <div className="text-xs text-gray-500 mb-1">t{i + 7}</div>
+                        <div className="h-2 bg-bg-secondary rounded-full overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all"
+                            style={{
+                              width: `${conf * 100}%`,
+                              background: `hsl(${conf * 120}, 70%, 50%)`,
+                            }}
+                          />
+                        </div>
+                        <div className="text-xs text-gray-400 mt-1 font-mono">
+                          {(conf * 100).toFixed(0)}%
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <details>
+                  <summary className="text-xs text-gray-500 cursor-pointer">
+                    查看 AI 物理推理过程
+                  </summary>
+                  <p className="text-xs text-gray-400 mt-2 leading-relaxed whitespace-pre-wrap">
+                    {prediction.reasoning}
+                  </p>
+                </details>
               </div>
-              <details>
-                <summary className="text-xs text-gray-500 cursor-pointer">
-                  查看 AI 物理推理过程
-                </summary>
-                <p className="text-xs text-gray-400 mt-2 leading-relaxed whitespace-pre-wrap">
-                  {prediction.reasoning}
-                </p>
-              </details>
+            </div>
+          ) : (
+            <div className="panel flex flex-col">
+              <div className="panel-header">
+                <span className="w-2 h-2 rounded-full bg-accent-amber" />
+                AI 物理参数推断
+              </div>
+              <div className="flex-1 flex items-center justify-center text-gray-600 text-sm">
+                运行模拟后将显示 AI 预测结果
+              </div>
             </div>
           )}
 
-          <div className="flex-1">
-            <ThinkingPanel
-              steps={thinkingSteps}
-              isStreaming={isRunning || isPredicting}
-              title="AI 分析过程"
-            />
-          </div>
+          <ThinkingPanel
+            steps={thinkingSteps}
+            isStreaming={isRunning || isPredicting}
+            title="AI 分析过程"
+          />
         </div>
       </div>
     </div>

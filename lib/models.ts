@@ -7,8 +7,8 @@ const bailianKey = process.env.BAILIAN_API_KEY || '';
 
 export function createVLM(): ChatOpenAI {
   return new ChatOpenAI({
-    modelName: process.env.VLM_MODEL_NAME || 'qwen-vl-max',
-    openAIApiKey: bailianKey,
+    model: process.env.VLM_MODEL_NAME || 'qwen3.8-max',
+    apiKey: bailianKey,
     configuration: { baseURL: bailianBase },
     temperature: 0.7,
     maxTokens: 2000,
@@ -17,8 +17,8 @@ export function createVLM(): ChatOpenAI {
 
 export function createLLM(): ChatOpenAI {
   return new ChatOpenAI({
-    modelName: process.env.LLM_MODEL_NAME || 'qwen-plus',
-    openAIApiKey: bailianKey,
+    model: process.env.LLM_MODEL_NAME || 'qwen3.7-plus',
+    apiKey: bailianKey,
     configuration: { baseURL: bailianBase },
     temperature: 0.3,
     maxTokens: 2000,
@@ -27,8 +27,8 @@ export function createLLM(): ChatOpenAI {
 
 export function createLLMWithJson(): ChatOpenAI {
   return new ChatOpenAI({
-    modelName: process.env.LLM_MODEL_NAME || 'qwen-plus',
-    openAIApiKey: bailianKey,
+    model: process.env.LLM_MODEL_NAME || 'qwen3.7-plus',
+    apiKey: bailianKey,
     configuration: { baseURL: bailianBase },
     temperature: 0.3,
     maxTokens: 2000,

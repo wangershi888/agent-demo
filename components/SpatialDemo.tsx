@@ -151,9 +151,9 @@ export default function SpatialDemo() {
       setThinkingSteps([
         {
           step: 1,
-          thinking: '正在调用 Qwen-VL-Max 分析图片深度信息，将图片划分为 12×8 网格并评估每个区域的深度值...',
+          thinking: '正在调用 Qwen3.8-Max 分析图片深度信息，将图片划分为 12×8 网格并评估每个区域的深度值...',
           timestamp: Date.now(),
-          model: 'qwen-vl-max',
+          model: 'qwen3.8-max',
         },
       ]);
 
@@ -182,17 +182,17 @@ export default function SpatialDemo() {
         ...prev,
         {
           step: 2,
-          observation: `Qwen-VL 返回 ${data.gridRows}×${data.gridCols} 深度网格，已通过双线性插值生成深度热力图`,
+          observation: `Qwen3.8 返回 ${data.gridRows}×${data.gridCols} 深度网格，已通过双线性插值生成深度热力图`,
           thinking: '正在基于深度网格数据生成 3D 点云...',
           timestamp: Date.now(),
-          model: 'qwen-vl-max',
+          model: 'qwen3.8-max',
         },
         {
           step: 3,
           observation: data.sceneDescription,
           thinking: '场景深度分析完成。深度图和 3D 点云已生成，可以输入空间问题进行推理问答。',
           timestamp: Date.now(),
-          model: 'qwen-vl-max',
+          model: 'qwen3.8-max',
         },
       ]);
     } catch (e) {
@@ -247,7 +247,7 @@ export default function SpatialDemo() {
       <div className="panel p-4">
         <div className="flex items-center gap-2 text-sm text-gray-400 mb-3">
           <span className="badge bg-accent-purple/10 text-accent-purple">Demo 2</span>
-          <span>Spatial Intelligence — Qwen-VL 深度感知 + 3D 点云重建 + 空间推理</span>
+          <span>Spatial Intelligence — Qwen3.8 深度感知 + 3D 点云重建 + 空间推理</span>
         </div>
         <div className="flex gap-2 flex-wrap items-center">
           <input
@@ -280,79 +280,76 @@ export default function SpatialDemo() {
         )}
       </div>
 
-      <div className="grid grid-cols-12 gap-4 h-[calc(100vh-200px)] min-h-[500px]">
-        <div className="col-span-3 space-y-4 flex flex-col">
-          <div className="panel flex-1 flex flex-col">
-            <div className="panel-header">
-              <span className="w-2 h-2 rounded-full bg-accent-cyan" />
-              原始 2D 图片
-            </div>
-            <div className="flex-1 bg-black flex items-center justify-center overflow-hidden">
-              {image ? (
-                <img
-                  src={`data:image/png;base64,${image}`}
-                  alt="original"
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <div className="text-gray-600 text-sm text-center px-4">
-                  上传或选择一张图片开始
-                </div>
-              )}
-            </div>
-          </div>
-          <div className="panel flex-1 flex flex-col">
-            <div className="panel-header">
-              <span className="w-2 h-2 rounded-full bg-accent-amber" />
-              深度图 (VLM 网格插值)
-              {depthMap && (
-                <span className="text-xs text-gray-500 ml-auto">近=红 远=蓝</span>
-              )}
-            </div>
-            <div className="flex-1 bg-black flex items-center justify-center overflow-hidden">
-              {depthMap ? (
-                <img
-                  src={`data:image/png;base64,${depthMap}`}
-                  alt="depth map"
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <div className="text-gray-600 text-sm text-center px-4">
-                  {isEstimating ? 'Qwen-VL 分析深度中...' : '深度图将在此显示'}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="col-span-5 panel flex flex-col">
-          <div className="panel-header">
-            <span className="w-2 h-2 rounded-full bg-accent-green" />
-            3D 点云 (可交互)
-            {depthMap && (
-              <span className="text-xs text-gray-500 ml-auto">
-                鼠标拖拽旋转 · 滚轮缩放
-              </span>
-            )}
-          </div>
-          <div className="flex-1">
-            {depthMap && image ? (
-              <PointCloudViewer originalImage={image} depthImage={depthMap} />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-gray-600 text-sm">
-                {isEstimating ? '正在生成 3D 点云...' : '完成深度估计后显示 3D 点云'}
+      <div className="flex flex-col gap-4 h-[calc(100vh-200px)] min-h-[500px]">
+        <div className="grid grid-cols-12 gap-4 flex-1 min-h-[300px]">
+          <div className="col-span-4 space-y-4 flex flex-col">
+            <div className="panel flex-1 flex flex-col">
+              <div className="panel-header">
+                <span className="w-2 h-2 rounded-full bg-accent-cyan" />
+                原始 2D 图片
               </div>
-            )}
+              <div className="flex-1 bg-black flex items-center justify-center overflow-hidden">
+                {image ? (
+                  <img
+                    src={`data:image/png;base64,${image}`}
+                    alt="original"
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <div className="text-gray-600 text-sm text-center px-4">
+                    上传或选择一张图片开始
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="panel flex-1 flex flex-col">
+              <div className="panel-header">
+                <span className="w-2 h-2 rounded-full bg-accent-amber" />
+                深度图 (VLM 网格插值)
+                {depthMap && (
+                  <span className="text-xs text-gray-500 ml-auto">近=红 远=蓝</span>
+                )}
+              </div>
+              <div className="flex-1 bg-black flex items-center justify-center overflow-hidden">
+                {depthMap ? (
+                  <img
+                    src={`data:image/png;base64,${depthMap}`}
+                    alt="depth map"
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <div className="text-gray-600 text-sm text-center px-4">
+                    {isEstimating ? 'Qwen3.8 分析深度中...' : '深度图将在此显示'}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="col-span-8 panel flex flex-col">
+            <div className="panel-header">
+              <span className="w-2 h-2 rounded-full bg-accent-green" />
+              3D 点云 (可交互)
+              {depthMap && (
+                <span className="text-xs text-gray-500 ml-auto">
+                  鼠标拖拽旋转 · 滚轮缩放
+                </span>
+              )}
+            </div>
+            <div className="flex-1">
+              {depthMap && image ? (
+                <PointCloudViewer originalImage={image} depthImage={depthMap} />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-gray-600 text-sm">
+                  {isEstimating ? '正在生成 3D 点云...' : '完成深度估计后显示 3D 点云'}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        <div className="col-span-4 flex flex-col gap-4">
-          <ThinkingPanel
-            steps={thinkingSteps}
-            isStreaming={isEstimating}
-            title="AI 分析过程"
-          />
-          <div className="panel flex flex-col flex-1">
+        <div className="grid grid-cols-2 gap-4 max-h-[250px] min-h-[150px]">
+          <div className="panel flex flex-col overflow-hidden">
             <div className="panel-header">
               <span className="w-2 h-2 rounded-full bg-accent-blue" />
               空间推理问答
@@ -405,7 +402,7 @@ export default function SpatialDemo() {
                 </details>
               )}
             </div>
-            <div className="p-3 border-t border-border space-y-2">
+            <div className="p-3 border-t border-border space-y-2 shrink-0">
               <div className="flex gap-1 flex-wrap">
                 {PRESET_QUESTIONS.map((q) => (
                   <button
@@ -438,6 +435,12 @@ export default function SpatialDemo() {
               </div>
             </div>
           </div>
+
+          <ThinkingPanel
+            steps={thinkingSteps}
+            isStreaming={isEstimating}
+            title="AI 分析过程"
+          />
         </div>
       </div>
     </div>
